@@ -17,7 +17,7 @@
     <Product>PowerBär</Product>
     <AssemblyTitle>PowerBär</AssemblyTitle>
     <Description>Energie, Monitore und Kühlung zentral steuern</Description>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Copyright>Copyright (c) 2026 Tonfuchs. MIT-Lizenz.</Copyright>
     <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
   </PropertyGroup>

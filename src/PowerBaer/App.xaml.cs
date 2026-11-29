@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Threading;
 using PowerBaer.Core;
@@ -75,8 +76,9 @@ public partial class App : Application
             readOnly = true;
         }
 
-        // Beim Neustart als Administrator braucht die alte Instanz einen Moment zum Beenden.
-        if (!AcquireInstance(args.Contains("--elevated") ? 5000 : 0))
+        // Beim Neustart als Administrator oder nach einem Update braucht die alte Instanz einen Moment zum Beenden.
+        var wait = args.Contains("--updated") ? 20000 : args.Contains("--elevated") ? 5000 : 0;
+        if (!AcquireInstance(wait))
         {
             SignalRunningInstance();
             Shutdown();
@@ -90,8 +92,13 @@ public partial class App : Application
 
         _tray = new TrayIcon(window, _model, ExitApplication);
         _model.RestartRequested += RestartElevated;
+        _model.Update.RestartRequested += RestartAfterUpdate;
         ListenForShowSignal(window);
         window.Show();
+
+        // Beides läuft nebenher, damit weder Netz noch Dateisystem den Start aufhalten.
+        _ = Updater.CleanUpAsync();
+        _ = _model.Update.CheckAsync();
 
         try
         {
@@ -165,6 +172,25 @@ public partial class App : Application
         ReleaseInstance();
         if (Admin.TryRestartElevated()) ExitApplication();
         else AcquireInstance(0);
+    }
+
+    private void RestartAfterUpdate()
+    {
+        // Die neue Instanz wartet, bis diese hier Hardware und Instanzsperre freigegeben hat.
+        var info = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false };
+        info.ArgumentList.Add("--updated");
+        if (_hardware?.ReadOnly == true) info.ArgumentList.Add("--readonly");
+        try
+        {
+            Process.Start(info)?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Neustart nach Update", ex);
+            MessageBox.Show("Das Update ist installiert. Bitte PowerBär beenden und neu starten.", "PowerBär");
+            return;
+        }
+        ExitApplication();
     }
 
     private void ExitApplication()

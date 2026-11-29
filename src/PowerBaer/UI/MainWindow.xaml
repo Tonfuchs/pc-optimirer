@@ -58,6 +58,12 @@
             <Border Style="{StaticResource Notice}" Visibility="{Binding HasSafetyNotice, Converter={StaticResource BoolVis}}" Margin="0,6,12,0">
                 <TextBlock Text="{Binding SafetyNotice}" TextWrapping="Wrap" FontWeight="SemiBold"/>
             </Border>
+            <Border Style="{StaticResource Notice}" Visibility="{Binding Update.IsAvailable, Converter={StaticResource BoolVis}}" Margin="0,6,12,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{Binding Update.ButtonText}" Command="{Binding Update.InstallCommand}" Margin="12,0,0,0"/>
+                    <TextBlock Text="{Binding Update.Text}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
         </StackPanel>
 
         <TabControl x:Name="Tabs" Grid.Row="2" Style="{StaticResource NavTabs}">
@@ -71,8 +77,12 @@
         <Border Grid.Row="3" BorderBrush="{DynamicResource Brush.CardBorder}" BorderThickness="0,1,0,0" Padding="18,7">
             <DockPanel>
                 <Button DockPanel.Dock="Left" Content="Lizenzen &amp; Info" Command="{Binding ShowInfoCommand}" Padding="12,4"
+                        Margin="0,0,8,0"/>
+                <Button DockPanel.Dock="Left" Content="Nach Update suchen" Command="{Binding Update.CheckCommand}" Padding="12,4"
                         Margin="0,0,16,0"/>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <CheckBox Content="Auto-Updatesuche" IsChecked="{Binding Update.CheckAutomatically}" Margin="0,0,18,0"
+                              ToolTip="Beim Start bei GitHub nach einer neuen Version fragen. Installiert wird erst nach einem Klick."/>
                     <CheckBox Content="In den Tray minimieren" IsChecked="{Binding MinimizeToTray}" Margin="0,0,18,0"/>
                     <CheckBox Content="Schließen in den Tray" IsChecked="{Binding CloseToTray}"/>
                 </StackPanel>

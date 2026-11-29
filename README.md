@@ -97,8 +97,26 @@ Wichtig zu wissen:
 ## Daten
 
 Alles liegt in `%APPDATA%\PowerBaer`: `settings.json`, `profiles.json`, `cpu-backup.json` und
-`powerbaer.log`. Die App sendet nichts ins Netz. Die Prozessliste für die Erkennung wird nicht
-gespeichert. Nur der Knopf „PawnIO herunterladen“ öffnet https://pawnio.eu/ im Browser.
+`powerbaer.log`. Die App überträgt keine Daten über den PC. Ins Netz geht nur die Updatesuche bei
+GitHub, der Knopf „PawnIO herunterladen“ öffnet https://pawnio.eu/ im Browser. Die Prozessliste für
+die Erkennung wird nicht gespeichert.
+
+## Updates
+
+Beim Start fragt PowerBär bei GitHub nach dem neuesten Release (abschaltbar über
+„Auto-Updatesuche“, von Hand über „Nach Update suchen“). Gibt es eine neuere Version, erscheint
+ein Hinweis. **Jetzt aktualisieren** lädt die neue `PowerBaer.exe`, vergleicht sie mit der
+SHA-256-Prüfsumme von GitHub, tauscht die Programmdatei aus und startet neu. Das schützt vor
+beschädigten Downloads, ersetzt aber keine Signatur: Wer Releases im Repository veröffentlichen
+kann, bestimmt, was installiert wird. Die Ordnervariante kann sich nicht selbst aktualisieren und
+öffnet stattdessen die Download-Seite.
+
+Neue Version veröffentlichen:
+
+1. `<Version>` in `src/PowerBaer/PowerBaer.csproj` erhöhen und `build.ps1` ausführen.
+2. Auf GitHub ein Release mit dem Tag `v` plus Versionsnummer anlegen, z. B. `v1.2.0`.
+3. `dist\PowerBaer.exe` unter genau diesem Namen anhängen, dazu `PowerBaer-Einzeldatei.zip`.
+4. Als normales Release veröffentlichen. Entwürfe und Vorabversionen findet die App nicht.
 
 ## Selbst bauen
 

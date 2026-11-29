@@ -58,6 +58,7 @@ public sealed class MainViewModel : Observable, IDisposable
         _applier = new ProfileApplier(hardware, settings);
         Settings = settings;
         System = SystemInfo.Detect();
+        Update = new UpdateViewModel(settings, text => Status = text);
 
         Budget = new BudgetViewModel(settings, !hardware.ReadOnly, ApplyBudgetAsync, LiftBudgetAsync);
         FanOwnership = new OwnershipItem(ControlArea.Luefter, ChooseOwner);
@@ -293,6 +294,7 @@ public sealed class MainViewModel : Observable, IDisposable
     }
 
     public AppSettings Settings { get; }
+    public UpdateViewModel Update { get; }
     public SystemInfo System { get; }
 
     public bool CanWrite => !_hardware.ReadOnly;

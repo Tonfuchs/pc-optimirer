@@ -97,6 +97,7 @@ public sealed class AppSettings
     public ColorMode Mode { get; set; } = ColorMode.System;
     public bool MinimizeToTray { get; set; } = true;
     public bool CloseToTray { get; set; }
+    public bool CheckForUpdates { get; set; } = true;
     public string? LastProfile { get; set; }
 
     public ControlOwner FanOwner { get; set; } = ControlOwner.PowerBaer;

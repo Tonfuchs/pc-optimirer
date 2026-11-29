@@ -36,7 +36,7 @@ public static class InfoDialog
 
          DATENSCHUTZ
 
-         PowerBär sendet nichts ins Netz. Die Liste laufender Programme dient nur der Konflikt- und Lasterkennung und wird nicht gespeichert. Einstellungen und Protokoll liegen in %APPDATA%\PowerBaer. Nur der Knopf „PawnIO herunterladen“ öffnet eine Webseite im Browser: {PawnIoService.DownloadUrl}
+         PowerBär überträgt keine Daten über deinen PC. Ins Netz geht nur die Updatesuche: Beim Start und über „Nach Update suchen“ fragt die App bei GitHub nach der neuesten Version, wobei GitHub wie bei jedem Webaufruf deine IP-Adresse sieht. Die Suche beim Start lässt sich mit „Auto-Updatesuche“ abschalten. Heruntergeladen wird erst nach deinem Klick. Die Liste laufender Programme dient nur der Konflikt- und Lasterkennung und wird nicht gespeichert. Einstellungen und Protokoll liegen in %APPDATA%\PowerBaer. Der Knopf „PawnIO herunterladen“ öffnet eine Webseite im Browser: {PawnIoService.DownloadUrl}
          """;
 
     internal static string ReadDocument(string name)
