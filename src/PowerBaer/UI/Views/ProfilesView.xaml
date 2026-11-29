@@ -1,0 +1,168 @@
+<UserControl x:Class="PowerBaer.UI.Views.ProfilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="RowLabel" TargetType="TextBlock">
+            <Setter Property="Width" Value="140"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="SectionSwitch" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Margin" Value="0,14,0,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="4,10,6,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Profile" Style="{StaticResource H1}"/>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="4,8,4,4">
+                    <Button Content="Aktuellen Zustand speichern" Command="{Binding NewFromCurrentCommand}" Margin="0,0,0,6"/>
+                    <Button Content="Ausgewähltes duplizieren" Command="{Binding DuplicateCommand}"/>
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <Image DockPanel.Dock="Left" Source="{Binding Bear}" Width="44" Height="44" Margin="0,0,10,0"
+                                       Visibility="{DynamicResource Vis.Bear}"/>
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" FontFamily="{StaticResource Font.Icon}" FontSize="20" Width="34"
+                                           VerticalAlignment="Center" Foreground="{DynamicResource Brush.AccentSolid}" Visibility="{DynamicResource Vis.Plain}"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Kind}" Style="{StaticResource Muted}" FontSize="11"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SelectedProfile.Name}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{Binding SelectedProfile.Summary}" Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Anwenden" Style="{StaticResource AccentButton}" Command="{Binding ApplyProfileCommand}"
+                                    CommandParameter="{Binding SelectedProfile}"/>
+                            <Button Content="Löschen" Command="{Binding DeleteProfileCommand}" Margin="10,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0" Visibility="{Binding IsPresetSelected, Converter={StaticResource BoolVis}}"
+                                   Text="Vorlagen sind fest. Mit „Ausgewähltes duplizieren“ entsteht eine änderbare Kopie."/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Visibility="{Binding HasEditor, Converter={StaticResource BoolVis}}">
+                    <StackPanel DataContext="{Binding Editor}">
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Name" Style="{StaticResource RowLabel}"/>
+                            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="60"/>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Maskottchen" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding Moods}" SelectedItem="{Binding Mood}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                            <TextBlock Text="Energieplan" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding Plans}" SelectedItem="{Binding Plan}"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="CpuSwitch" Style="{StaticResource SectionSwitch}" Content="CPU-Leistungszustand ändern" IsChecked="{Binding SetCpu}"/>
+                        <StackPanel IsEnabled="{Binding IsChecked, ElementName=CpuSwitch}">
+                            <DockPanel><TextBlock Text="Netz: Minimum" Style="{StaticResource RowLabel}"/><TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S1, StringFormat={}{0:0} %}"/><Slider x:Name="S1" Minimum="0" Maximum="100" Value="{Binding MinAc}"/></DockPanel>
+                            <DockPanel><TextBlock Text="Netz: Maximum" Style="{StaticResource RowLabel}"/><TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S2, StringFormat={}{0:0} %}"/><Slider x:Name="S2" Minimum="30" Maximum="100" Value="{Binding MaxAc}"/></DockPanel>
+                            <DockPanel><TextBlock Text="Akku: Minimum" Style="{StaticResource RowLabel}"/><TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S3, StringFormat={}{0:0} %}"/><Slider x:Name="S3" Minimum="0" Maximum="100" Value="{Binding MinDc}"/></DockPanel>
+                            <DockPanel><TextBlock Text="Akku: Maximum" Style="{StaticResource RowLabel}"/><TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S4, StringFormat={}{0:0} %}"/><Slider x:Name="S4" Minimum="30" Maximum="100" Value="{Binding MaxDc}"/></DockPanel>
+                        </StackPanel>
+
+                        <CheckBox x:Name="GpuSwitch" Style="{StaticResource SectionSwitch}" Content="GPU-Power-Limit ändern (NVIDIA)" IsChecked="{Binding SetGpu}"/>
+                        <StackPanel IsEnabled="{Binding IsChecked, ElementName=GpuSwitch}">
+                            <CheckBox x:Name="GpuMax" Content="Höchstes erlaubtes Limit" IsChecked="{Binding GpuMaximum}" Margin="0,0,0,4"/>
+                            <DockPanel>
+                                <TextBlock Text="vom Standard" Style="{StaticResource RowLabel}"/>
+                                <TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S5, StringFormat={}{0:0} %}"/>
+                                <Slider x:Name="S5" Minimum="30" Maximum="120" Value="{Binding GpuPercent}">
+                                    <Slider.Style>
+                                        <Style TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsChecked, ElementName=GpuMax}" Value="True">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Slider.Style>
+                                </Slider>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <TextBlock Text="Bildschirme" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="Bildwiederholrate" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding RefreshModes}" SelectedItem="{Binding Refresh}"/>
+                        </StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="fester Wert" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S6, StringFormat={}{0:0} Hz}"/>
+                            <Slider x:Name="S6" Minimum="24" Maximum="360" Value="{Binding RefreshRate}"/>
+                        </DockPanel>
+                        <CheckBox x:Name="BrightSwitch" Style="{StaticResource SectionSwitch}" Content="Helligkeit ändern" IsChecked="{Binding SetBrightness}"/>
+                        <DockPanel IsEnabled="{Binding IsChecked, ElementName=BrightSwitch}">
+                            <TextBlock Text="Helligkeit" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S7, StringFormat={}{0:0} %}"/>
+                            <Slider x:Name="S7" Minimum="5" Maximum="100" Value="{Binding Brightness}"/>
+                        </DockPanel>
+                        <CheckBox Content="Gespeicherte Werte je Bildschirm behalten (haben Vorrang)" IsChecked="{Binding KeepMonitorValues}"
+                                  Margin="0,8,0,0" Visibility="{Binding HasMonitorValues, Converter={StaticResource BoolVis}}"/>
+
+                        <CheckBox x:Name="FpsSwitch" Style="{StaticResource SectionSwitch}" Content="FPS-Grenze ändern (benötigt RTSS, 0 hebt auf)" IsChecked="{Binding SetFps}"/>
+                        <DockPanel IsEnabled="{Binding IsChecked, ElementName=FpsSwitch}">
+                            <TextBlock Text="FPS" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S8, StringFormat={}{0:0}}"/>
+                            <Slider x:Name="S8" Minimum="0" Maximum="360" Value="{Binding Fps}"/>
+                        </DockPanel>
+
+                        <CheckBox x:Name="FanSwitch" Style="{StaticResource SectionSwitch}" Content="Alle Lüfter fest einstellen (sonst Automatik)" IsChecked="{Binding SetFan}"/>
+                        <DockPanel IsEnabled="{Binding IsChecked, ElementName=FanSwitch}">
+                            <TextBlock Text="Drehzahl" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Width="56" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding Value, ElementName=S9, StringFormat={}{0:0} %}"/>
+                            <Slider x:Name="S9" Minimum="25" Maximum="100" Value="{Binding FanPercent}"/>
+                        </DockPanel>
+                        <CheckBox Content="Gespeicherte Werte je Lüfter behalten (haben Vorrang)" IsChecked="{Binding KeepFanValues}"
+                                  Margin="0,8,0,0" Visibility="{Binding HasFanValues, Converter={StaticResource BoolVis}}"/>
+
+                        <TextBlock Text="Steuerungs-Zuständigkeit" FontWeight="SemiBold" Margin="0,18,0,4"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8"
+                                   Text="Hat ein externes Tool Vorrang, überspringt dieses Profil den Bereich, und PowerBär liest dort nur aus, solange das Profil aktiv ist. Eine globale Abgabe kann ein Profil nicht zurückholen."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="Lüfter" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding Owners}" SelectedItem="{Binding FanOwner}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="GPU-Power-Limit" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding Owners}" SelectedItem="{Binding GpuOwner}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="CPU und Energieplan" Style="{StaticResource RowLabel}"/>
+                            <ComboBox Width="260" ItemsSource="{Binding Owners}" SelectedItem="{Binding CpuOwner}"/>
+                        </StackPanel>
+
+                        <Button Content="Profil speichern" Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,18,0,0"
+                                Command="{Binding DataContext.SaveProfileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

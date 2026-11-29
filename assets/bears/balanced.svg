@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFFBF0"/>
+      <stop offset="1" stop-color="#55CFC2"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#C98F5E"/>
+      <stop offset="1" stop-color="#84533A"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1FA9A2"/>
+      <stop offset="1" stop-color="#0D6672"/>
+    </linearGradient>
+    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C5EEE7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#sky)"/>
+  <path d="M28 72 q8 -18 28 -12 q10 -16 28 -6 q18 0 16 18 Z" fill="#FFFFFF" fill-opacity="0.75"/>
+  <path d="M172 56 q8 -14 22 -9 q9 -11 21 -3 q13 1 11 12 Z" fill="#FFFFFF" fill-opacity="0.65"/>
+  <!-- Pullover -->
+  <path d="M54 232 C56 184 84 164 128 164 C172 164 200 184 202 232 C181 244 155 250 128 250 C101 250 75 244 54 232 Z" fill="url(#sweater)" stroke="#073F48" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M96 172 Q128 192 160 172" fill="none" stroke="#9AF5DC" stroke-width="9" stroke-linecap="round"/>
+  <!-- Kopf -->
+  <circle cx="75" cy="62" r="26" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <circle cx="75" cy="62" r="12" fill="#E7B08C"/>
+  <circle cx="181" cy="62" r="26" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <circle cx="181" cy="62" r="12" fill="#E7B08C"/>
+  <ellipse cx="128" cy="108" rx="68" ry="64" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <ellipse cx="128" cy="132" rx="33" ry="26" fill="#F3DAB6"/>
+  <path d="M115 119 Q128 112 141 119 Q138 130 128 133 Q118 130 115 119 Z" fill="#3A2219"/>
+  <path d="M128 132 L128 139 M111 140 Q128 158 145 140" fill="none" stroke="#3A2219" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- zufrieden geschlossene Augen -->
+  <path d="M88 104 Q99 92 110 104" fill="none" stroke="#2B1A13" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M146 104 Q157 92 168 104" fill="none" stroke="#2B1A13" stroke-width="5.5" stroke-linecap="round"/>
+  <ellipse cx="82" cy="124" rx="11" ry="7" fill="#F28C7E" fill-opacity="0.55"/>
+  <ellipse cx="174" cy="124" rx="11" ry="7" fill="#F28C7E" fill-opacity="0.55"/>
+  <!-- Tasse mit Dampf -->
+  <path d="M116 181 q-7 -6 0 -12 q5 -4 2 -8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M138 181 q-7 -6 0 -12 q5 -4 2 -8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.8"/>
+  <path d="M151 195 q26 -2 22 17 q-3 16 -25 13" fill="none" stroke="#073F48" stroke-width="12" stroke-linecap="round"/>
+  <path d="M151 195 q26 -2 22 17 q-3 16 -25 13" fill="none" stroke="#E3FAF5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 186 L156 186 L152 224 Q150 236 138 236 L118 236 Q106 236 104 224 Z" fill="url(#mug)" stroke="#073F48" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M128 219 c-14 -9 -16 -21 -7 -22 c4 -1 6 2 7 4 c1 -2 3 -5 7 -4 c9 1 7 13 -7 22 Z" fill="#19B7B0"/>
+  <ellipse cx="92" cy="212" rx="20" ry="17" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4"/>
+  <ellipse cx="170" cy="222" rx="19" ry="15" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4"/>
+</svg>

@@ -1,0 +1,84 @@
+<Window x:Class="PowerBaer.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:PowerBaer.UI.Views"
+        Title="PowerBär" Width="1160" Height="780" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5"
+        Background="{DynamicResource Brush.Window}" Foreground="{DynamicResource Brush.Text}">
+    <Grid x:Name="Root" Background="{DynamicResource Brush.Window}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Kopfzeile -->
+        <Border Background="{DynamicResource Brush.Header}" Padding="18,10">
+            <DockPanel>
+                <!-- Theme-Umschalter oben rechts -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Width="130" Margin="0,0,10,0" ItemsSource="{Binding ColorModes}" SelectedItem="{Binding SelectedColorMode}"
+                              Visibility="{DynamicResource Vis.Plain}" ToolTip="Hell- oder Dunkelmodus"/>
+                    <Border Background="{DynamicResource Brush.Card}" BorderBrush="{DynamicResource Brush.CardBorder}" BorderThickness="1"
+                            CornerRadius="{DynamicResource Radius.Card}" Padding="3">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="Windows 11" IsChecked="{Binding IsWindowsStyle}"/>
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="Türkis &amp; Bären" IsChecked="{Binding IsBearStyle}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Image Source="{Binding Logo}" Width="56" Height="56" Margin="0,0,14,0" Visibility="{DynamicResource Vis.Bear}"/>
+                <TextBlock Text="&#xE945;" FontFamily="{StaticResource Font.Icon}" FontSize="28" Margin="0,0,14,0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource Brush.AccentSolid}" Visibility="{DynamicResource Vis.Plain}"/>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="PowerBär" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource Brush.HeaderText}"/>
+                        <Border Margin="10,2,0,0" VerticalAlignment="Center" CornerRadius="9" Padding="9,1" BorderThickness="1"
+                                BorderBrush="{DynamicResource Brush.HeaderMuted}">
+                            <TextBlock Text="{Binding ModeBadge}" FontSize="11" Foreground="{DynamicResource Brush.HeaderMuted}"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding SystemLine}" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding SystemDetails}"
+                               Foreground="{DynamicResource Brush.HeaderMuted}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="18,10,6,0">
+            <Border Style="{StaticResource Notice}" Visibility="{Binding IsReadOnly, Converter={StaticResource BoolVis}}" Margin="0,0,12,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Als Administrator neu starten" Command="{Binding RestartElevatedCommand}"
+                            Visibility="{Binding OfferElevation, Converter={StaticResource BoolVis}}" Margin="12,0,0,0"/>
+                    <TextBlock Text="{Binding ReadOnlyText}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Notice}" Visibility="{Binding HasSafetyNotice, Converter={StaticResource BoolVis}}" Margin="0,6,12,0">
+                <TextBlock Text="{Binding SafetyNotice}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            </Border>
+        </StackPanel>
+
+        <TabControl x:Name="Tabs" Grid.Row="2" Style="{StaticResource NavTabs}">
+            <TabItem Header="Übersicht" Tag="&#xE80F;"><views:DashboardView/></TabItem>
+            <TabItem Header="Monitore" Tag="&#xE7F4;"><views:MonitorsView/></TabItem>
+            <TabItem Header="Energie &amp; GPU" Tag="&#xE945;"><views:PowerView/></TabItem>
+            <TabItem Header="Kühlung" Tag="&#xE9CA;"><views:CoolingView/></TabItem>
+            <TabItem Header="Profile" Tag="&#xE713;"><views:ProfilesView/></TabItem>
+        </TabControl>
+
+        <Border Grid.Row="3" BorderBrush="{DynamicResource Brush.CardBorder}" BorderThickness="0,1,0,0" Padding="18,7">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Content="Lizenzen &amp; Info" Command="{Binding ShowInfoCommand}" Padding="12,4"
+                        Margin="0,0,16,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <CheckBox Content="In den Tray minimieren" IsChecked="{Binding MinimizeToTray}" Margin="0,0,18,0"/>
+                    <CheckBox Content="Schließen in den Tray" IsChecked="{Binding CloseToTray}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Status}" Style="{StaticResource Muted}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" Margin="0,0,16,0"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

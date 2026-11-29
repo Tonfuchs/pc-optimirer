@@ -1,0 +1,97 @@
+<UserControl x:Class="PowerBaer.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PowerBaer.UI.Views">
+    <UserControl.Resources>
+        <DataTemplate x:Key="Tile">
+            <Border Style="{StaticResource Card}" Width="168" Padding="14,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource Muted}"/>
+                    <TextBlock Text="{Binding Value}" FontSize="27" FontWeight="SemiBold" Margin="0,2"/>
+                    <TextBlock Text="{Binding Hint}" Style="{StaticResource Muted}" FontSize="11"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,10,6,10">
+        <StackPanel>
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <Image DockPanel.Dock="Left" Source="{Binding MoodBear}" Width="110" Height="110" Margin="0,0,18,0"
+                           Visibility="{DynamicResource Vis.Bear}"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Übersicht" Style="{StaticResource H1}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding ActiveProfileText}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{Binding BatteryText}" Visibility="{Binding HasBattery, Converter={StaticResource BoolVis}}"/>
+                        <TextBlock Text="{Binding SystemDetails}" Style="{StaticResource Muted}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <local:PawnIoBanner/>
+
+            <WrapPanel>
+                <ContentControl Content="{Binding CpuTile}" ContentTemplate="{StaticResource Tile}" Focusable="False"/>
+                <ContentControl Content="{Binding GpuTile}" ContentTemplate="{StaticResource Tile}" Focusable="False"/>
+                <ContentControl Content="{Binding LoadTile}" ContentTemplate="{StaticResource Tile}" Focusable="False"/>
+                <ContentControl Content="{Binding CpuPowerTile}" ContentTemplate="{StaticResource Tile}" Focusable="False"/>
+                <ContentControl Content="{Binding GpuPowerTile}" ContentTemplate="{StaticResource Tile}" Focusable="False"/>
+            </WrapPanel>
+
+            <Border Style="{StaticResource Notice}" Visibility="{Binding HasSensorNotice, Converter={StaticResource BoolVis}}">
+                <TextBlock Text="{Binding SensorNotice}" TextWrapping="Wrap"/>
+            </Border>
+
+            <local:BudgetCard DataContext="{Binding Budget}"/>
+
+            <TextBlock Text="Profil wechseln" Style="{StaticResource H2}" Margin="0,4,0,8"/>
+            <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="288" Height="262">
+                            <Border.Style>
+                                <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                            <Setter Property="BorderBrush" Value="{DynamicResource Brush.AccentSolid}"/>
+                                            <Setter Property="BorderThickness" Value="2.5"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Bottom" Content="Anwenden" Style="{StaticResource AccentButton}"
+                                        Command="{Binding DataContext.ApplyProfileCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                                <StackPanel>
+                                    <Image Source="{Binding Bear}" Height="100" Margin="0,0,0,8" Visibility="{DynamicResource Vis.Bear}"/>
+                                    <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Font.Icon}" FontSize="40" Height="100" Padding="0,28,0,0"
+                                               HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="{DynamicResource Brush.AccentSolid}"
+                                               Visibility="{DynamicResource Vis.Plain}"/>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource H2}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap"/>
+                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Muted}" TextAlignment="Center" MaxHeight="54"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Summary}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Style="{StaticResource Card}" Visibility="{Binding HasResults, Converter={StaticResource BoolVis}}">
+                <StackPanel>
+                    <TextBlock Text="Ergebnis des letzten Profilwechsels" Style="{StaticResource H2}"/>
+                    <ItemsControl ItemsSource="{Binding LastResults}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2"/></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="energy" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#8DFFE6"/>
+      <stop offset="0.6" stop-color="#12B5B0"/>
+      <stop offset="1" stop-color="#08414F"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#C98F5E"/>
+      <stop offset="1" stop-color="#84533A"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6A8"/>
+      <stop offset="1" stop-color="#FFB52E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#energy)"/>
+  <!-- Strahlen -->
+  <g stroke="#D9FFF6" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round">
+    <path d="M128 14 L128 34"/>
+    <path d="M60 36 L73 53"/>
+    <path d="M196 36 L183 53"/>
+    <path d="M18 100 L39 105"/>
+    <path d="M238 100 L217 105"/>
+  </g>
+  <!-- angespannte Arme -->
+  <path d="M82 210 C44 218 20 196 24 164 C26 150 28 138 38 130 L62 140 C54 154 56 172 68 176 C78 178 88 172 98 168 Z" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M174 210 C212 218 236 196 232 164 C230 150 228 138 218 130 L194 140 C202 154 200 172 188 176 C178 178 168 172 158 168 Z" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="47" cy="126" r="21" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <circle cx="209" cy="126" r="21" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <path d="M37 122 h19 M38 132 h17 M200 122 h19 M201 132 h17" stroke="#4A2C1F" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Rumpf -->
+  <path d="M70 236 C72 188 92 164 128 164 C164 164 184 188 186 236 C169 245 149 250 128 250 C107 250 87 245 70 236 Z" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <!-- Kopf -->
+  <circle cx="79" cy="68" r="25" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <circle cx="79" cy="68" r="11" fill="#E7B08C"/>
+  <circle cx="177" cy="68" r="25" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <circle cx="177" cy="68" r="11" fill="#E7B08C"/>
+  <ellipse cx="128" cy="114" rx="64" ry="60" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+  <!-- Stirnband -->
+  <path d="M68 91 C98 70 158 70 188 91 L185 108 C158 90 98 90 71 108 Z" fill="#37E0C4" stroke="#073F48" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M186 94 L212 80 L206 97 L220 102 L186 108 Z" fill="#37E0C4" stroke="#073F48" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M132 77 L119 92 L127 92 L123 104 L138 87 L130 87 Z" fill="url(#bolt)" stroke="#073F48" stroke-width="2" stroke-linejoin="round"/>
+  <!-- entschlossener Blick -->
+  <path d="M84 110 L112 120" stroke="#2B1A13" stroke-width="7" stroke-linecap="round"/>
+  <path d="M172 110 L144 120" stroke="#2B1A13" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="101" cy="128" rx="9" ry="9" fill="#2B1A13"/>
+  <ellipse cx="155" cy="128" rx="9" ry="9" fill="#2B1A13"/>
+  <circle cx="104" cy="125" r="3.2" fill="#FFFFFF"/>
+  <circle cx="158" cy="125" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="128" cy="150" rx="33" ry="23" fill="#F3DAB6"/>
+  <path d="M116 138 Q128 132 140 138 Q137 148 128 151 Q119 148 116 138 Z" fill="#3A2219"/>
+  <path d="M109 156 Q128 178 147 156 Q128 162 109 156 Z" fill="#7A2E2A" stroke="#3A2219" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M117 159 L121 165 L125 160 M131 160 L135 165 L139 159" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Blitz auf der Brust -->
+  <path d="M138 185 L108 219 L125 219 L116 245 L149 207 L131 207 Z" fill="url(#bolt)" stroke="#6B3D0C" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

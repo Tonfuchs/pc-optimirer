@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12394F"/>
+      <stop offset="1" stop-color="#1D7D7C"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#C98F5E"/>
+      <stop offset="1" stop-color="#84533A"/>
+    </radialGradient>
+    <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9AF5DC"/>
+      <stop offset="1" stop-color="#1FA9A2"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FE3CF"/>
+      <stop offset="1" stop-color="#0E7C86"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#night)"/>
+  <!-- Mond und Sterne -->
+  <path d="M62 34 C38 46 34 80 56 96 C36 92 22 76 24 58 C27 42 44 31 62 34 Z" fill="#FFE9A3"/>
+  <path d="M96 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#FFF4C8"/>
+  <circle cx="36" cy="124" r="3" fill="#FFF4C8"/>
+  <circle cx="214" cy="106" r="2.5" fill="#FFF4C8"/>
+  <!-- Zzz -->
+  <path d="M170 58 h18 l-18 20 h18" fill="none" stroke="#C9FFF0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198 34 h13 l-13 15 h13" fill="none" stroke="#C9FFF0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M217 68 h9 l-9 10 h9" fill="none" stroke="#C9FFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kopf, leicht zur Seite geneigt -->
+  <g transform="rotate(-11 120 136)">
+    <circle cx="70" cy="102" r="26" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+    <circle cx="70" cy="102" r="12" fill="#E7B08C"/>
+    <circle cx="172" cy="102" r="26" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+    <circle cx="172" cy="102" r="12" fill="#E7B08C"/>
+    <ellipse cx="121" cy="142" rx="68" ry="62" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4.5"/>
+    <ellipse cx="121" cy="164" rx="33" ry="25" fill="#F3DAB6"/>
+    <path d="M108 152 Q121 145 134 152 Q131 163 121 166 Q111 163 108 152 Z" fill="#3A2219"/>
+    <ellipse cx="121" cy="178" rx="6" ry="5" fill="#7A3B34"/>
+    <path d="M82 138 Q93 148 104 138" fill="none" stroke="#2B1A13" stroke-width="5" stroke-linecap="round"/>
+    <path d="M138 138 Q149 148 160 138" fill="none" stroke="#2B1A13" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="76" cy="158" rx="11" ry="7" fill="#F28C7E" fill-opacity="0.5"/>
+    <ellipse cx="166" cy="158" rx="11" ry="7" fill="#F28C7E" fill-opacity="0.5"/>
+    <!-- Schlafmütze -->
+    <path d="M70 100 C84 62 142 52 168 94 C186 78 206 88 204 120 C192 102 180 102 170 108 C140 88 102 86 70 100 Z" fill="url(#cap)" stroke="#073F48" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 100 C102 84 140 86 170 108" fill="none" stroke="#EFFFFA" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="205" cy="126" r="11" fill="#EFFFFA" stroke="#073F48" stroke-width="3.5"/>
+  </g>
+  <!-- Decke und Pfoten -->
+  <path d="M30 196 C62 176 96 192 128 190 C164 188 196 172 227 194 C208 228 171 250 128 250 C85 250 48 229 30 196 Z" fill="url(#blanket)" stroke="#073F48" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M48 210 Q90 196 128 206 Q170 216 208 204" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <ellipse cx="86" cy="193" rx="20" ry="13" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4"/>
+  <ellipse cx="162" cy="191" rx="20" ry="13" fill="url(#fur)" stroke="#4A2C1F" stroke-width="4"/>
+</svg>

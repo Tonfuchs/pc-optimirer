@@ -1,0 +1,111 @@
+<UserControl x:Class="PowerBaer.UI.Views.PowerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PowerBaer.UI.Views">
+    <UserControl.Resources>
+        <Style x:Key="RowLabel" TargetType="TextBlock">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="RowValue" TargetType="TextBlock">
+            <Setter Property="Width" Value="56"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,10,6,10">
+        <StackPanel>
+            <TextBlock Text="Energie &amp; GPU" Style="{StaticResource H1}"/>
+
+            <local:BudgetCard DataContext="{Binding Budget}"/>
+            <local:OwnershipCard DataContext="{Binding CpuOwnership}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Windows-Energieplan" Style="{StaticResource H2}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Width="300" ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}" IsEnabled="{Binding CanControlCpu}"/>
+                        <Button Content="Aktivieren" Command="{Binding ActivatePlanCommand}" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="CPU-Leistungszustand im aktiven Plan" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,10"
+                               Text="Windows speichert diese Werte dauerhaft im Energieplan. PowerBär sichert die bisherigen Werte vor der ersten Änderung."/>
+                    <StackPanel IsEnabled="{Binding CanEditCpu}">
+                        <TextBlock Text="Netzbetrieb" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock Text="Minimum" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding MinAc, StringFormat={}{0} %}" Style="{StaticResource RowValue}"/>
+                            <Slider Minimum="0" Maximum="100" Value="{Binding MinAc}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="Maximum" Style="{StaticResource RowLabel}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding MaxAc, StringFormat={}{0} %}" Style="{StaticResource RowValue}"/>
+                            <Slider Minimum="30" Maximum="100" Value="{Binding MaxAc}"/>
+                        </DockPanel>
+                        <StackPanel Visibility="{Binding HasBattery, Converter={StaticResource BoolVis}}">
+                            <TextBlock Text="Akkubetrieb" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock Text="Minimum" Style="{StaticResource RowLabel}"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding MinDc, StringFormat={}{0} %}" Style="{StaticResource RowValue}"/>
+                                <Slider Minimum="0" Maximum="100" Value="{Binding MinDc}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="Maximum" Style="{StaticResource RowLabel}"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding MaxDc, StringFormat={}{0} %}" Style="{StaticResource RowValue}"/>
+                                <Slider Minimum="30" Maximum="100" Value="{Binding MaxDc}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Übernehmen" Command="{Binding ApplyCpuCommand}" Style="{StaticResource AccentButton}"/>
+                        <Button Content="Ursprüngliche Werte wiederherstellen" Command="{Binding RestoreCpuCommand}" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding PowerMessage}" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <local:OwnershipCard DataContext="{Binding GpuOwnership}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Grafikkarten" Style="{StaticResource H2}"/>
+                    <ItemsControl ItemsSource="{Binding GpuAdapters}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource Muted}" Margin="0,2"/></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding NvidiaGpus}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name, StringFormat={}Power-Limit: {0}}" Style="{StaticResource H2}"/>
+                                <TextBlock Text="{Binding Live}" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                                <StackPanel Visibility="{Binding Supported, Converter={StaticResource BoolVis}}">
+                                    <TextBlock Text="{Binding Range}" Style="{StaticResource Muted}" Margin="0,0,0,6"/>
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Content="Standard" Command="{Binding DefaultCommand}" Margin="8,0,0,0"/>
+                                        <Button DockPanel.Dock="Right" Content="Übernehmen" Command="{Binding ApplyCommand}" Margin="12,0,0,0"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Target, StringFormat={}{0} W}" Width="56" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                        <Slider Minimum="{Binding Min, Mode=OneWay}" Maximum="{Binding Max, Mode=OneWay}" Value="{Binding Target}" IsEnabled="{Binding CanSet}"/>
+                                    </DockPanel>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource Muted}" Visibility="{Binding Locked, Converter={StaticResource BoolVis}}"
+                                           Text="Das Power-Limit ist bei dieser GPU vom Hersteller gesperrt (bei Laptops üblich). Die Werte werden nur angezeigt."/>
+                                <TextBlock Text="{Binding Message}" Style="{StaticResource Muted}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
