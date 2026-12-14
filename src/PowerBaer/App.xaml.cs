@@ -55,7 +55,13 @@ public partial class App : Application
             return;
         }
 
+        var autostart = args.Contains(Autostart.Argument);
         var readOnly = args.Contains("--readonly");
+        if (autostart && !Admin.IsElevated)
+        {
+            // Beim Anmelden keinen Dialog zeigen; ohne Adminrechte wird nur gelesen.
+            readOnly = true;
+        }
         if (!readOnly && !Admin.IsElevated)
         {
             var choice = Dialogs.AskStartMode();
@@ -94,7 +100,9 @@ public partial class App : Application
         _model.RestartRequested += RestartElevated;
         _model.Update.RestartRequested += RestartAfterUpdate;
         ListenForShowSignal(window);
-        window.Show();
+        if (autostart) window.StartHidden();
+        else window.Show();
+        _ = _model.LoadAutostartAsync();
 
         // Beides läuft nebenher, damit weder Netz noch Dateisystem den Start aufhalten.
         _ = Updater.CleanUpAsync();

@@ -140,11 +140,18 @@ Ergebnis in `dist\`:
   Wahl, am besten nach `C:\Program Files\PowerBaer`, weil dort nur Administratoren Dateien einer
   mit Adminrechten laufenden App austauschen können.
 
+**Mit Windows starten:** Das Kästchen unten im Fenster legt eine Aufgabe „PowerBaer Autostart“ in der
+Aufgabenplanung an. Sie startet bei deiner Anmeldung mit höchsten Rechten, also ohne UAC-Dialog, und
+PowerBär landet im Tray. Anlegen und Entfernen geht nur, wenn PowerBär als Administrator läuft. Wird
+die EXE verschoben, zieht die Aufgabe beim nächsten Start als Administrator nach. Von Hand entfernen:
+`schtasks /Delete /TN "PowerBaer Autostart" /F`.
+
 Aufrufoptionen:
 
 | Option | Wirkung |
 | --- | --- |
 | `--readonly` | startet ohne Rückfrage im Nur-Lesen-Modus |
+| `--autostart` | wie der Start mit Windows: Fenster bleibt zu, kein Startdialog (ohne Adminrechte nur lesend) |
 | `--diag bericht.txt` | schreibt einen Hardwarebericht, hilfreich bei Fehlermeldungen |
 | `--screenshot ordner` | rendert alle Seiten in allen Themes als PNG (nur lesend) |
 

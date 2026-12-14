@@ -83,6 +83,9 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <CheckBox Content="Auto-Updatesuche" IsChecked="{Binding Update.CheckAutomatically}" Margin="0,0,18,0"
                               ToolTip="Beim Start bei GitHub nach einer neuen Version fragen. Installiert wird erst nach einem Klick."/>
+                    <CheckBox Content="Mit Windows starten" IsChecked="{Binding StartWithWindows, Mode=OneWay}" Margin="0,0,18,0"
+                              IsEnabled="{Binding CanChangeAutostart}" ToolTip="{Binding AutostartTip}"
+                              Click="OnAutostartClick"/>
                     <CheckBox Content="In den Tray minimieren" IsChecked="{Binding MinimizeToTray}" Margin="0,0,18,0"/>
                     <CheckBox Content="Schließen in den Tray" IsChecked="{Binding CloseToTray}"/>
                 </StackPanel>

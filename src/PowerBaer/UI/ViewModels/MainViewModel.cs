@@ -359,6 +359,38 @@ public sealed class MainViewModel : Observable, IDisposable
         set { Settings.CloseToTray = value; Settings.Save(); Raise(); }
     }
 
+    private bool _startWithWindows;
+
+    /// <summary>Anlegen und Entfernen der Aufgabe braucht Adminrechte, Nachsehen nicht.</summary>
+    public bool CanChangeAutostart => Admin.IsElevated;
+
+    public string AutostartTip => Admin.IsElevated
+        ? "PowerBär startet bei der Anmeldung mit Adminrechten im Infobereich, ohne Rückfrage."
+        : "Zum Ändern PowerBär als Administrator starten. Der Autostart braucht die Aufgabenplanung.";
+
+    public bool StartWithWindows => _startWithWindows;
+
+    public async Task LoadAutostartAsync()
+    {
+        _startWithWindows = await Autostart.IsEnabledAsync();
+        Raise(nameof(StartWithWindows));
+        await Autostart.RepairAsync();
+    }
+
+    public async Task SetAutostartAsync(bool enable)
+    {
+        if (enable == _startWithWindows) return;
+        var ok = enable ? await Autostart.EnableAsync() : await Autostart.DisableAsync();
+        if (ok)
+        {
+            _startWithWindows = enable;
+            Status = enable ? "PowerBär startet jetzt mit Windows." : "Der Autostart ist aus.";
+        }
+        else Status = "Der Autostart ließ sich nicht ändern. Details stehen im Protokoll.";
+        // Bei einem Fehler springt das Kästchen zurück.
+        Raise(nameof(StartWithWindows));
+    }
+
     // ---------- Status ----------
 
     public ImageSource? Logo => BearImages.Logo;

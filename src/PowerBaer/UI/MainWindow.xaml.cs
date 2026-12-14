@@ -22,6 +22,15 @@ public partial class MainWindow : Window
         IsVisibleChanged += (_, _) => _model.IsWindowVisible = IsVisible;
     }
 
+    private async void OnAutostartClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.CheckBox box)
+            await _model.SetAutostartAsync(box.IsChecked == true);
+    }
+
+    /// <summary>Beim Autostart bleibt das Fenster zu, nur das Tray-Symbol erscheint.</summary>
+    public void StartHidden() => _model.IsWindowVisible = false;
+
     /// <summary>true, sobald wirklich beendet werden soll.</summary>
     public bool ExitRequested { get; set; }
 
