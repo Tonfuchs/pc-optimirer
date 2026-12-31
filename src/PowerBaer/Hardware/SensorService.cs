@@ -14,6 +14,17 @@ public sealed record SensorValue(string Id, string Hardware, string Name, Readin
 /// <summary>Ein vom Controller freigegebener Lüfterausgang.</summary>
 public sealed record FanChannel(string Id, string Hardware, string Name, double? Percent, double? Rpm, int MinPercent, bool IsManual);
 
+/// <summary>
+/// Manche Treiber liefern Fantasiewerte (gesehen: 20981 W bei einer RTX 3060). Was kein einzelner
+/// Chip ziehen kann, gilt als nicht gemessen.
+/// </summary>
+public static class PowerReading
+{
+    public const double MaxWatts = 1000;
+
+    public static bool IsPlausible(double watts) => watts is > 0 and <= MaxWatts;
+}
+
 public sealed record SensorSnapshot(IReadOnlyList<SensorValue> Values, IReadOnlyList<FanChannel> Fans)
 {
     public static readonly SensorSnapshot Empty = new(Array.Empty<SensorValue>(), Array.Empty<FanChannel>());
@@ -31,7 +42,7 @@ public sealed record SensorSnapshot(IReadOnlyList<SensorValue> Values, IReadOnly
         !v.Name.Contains("Hot Spot", StringComparison.OrdinalIgnoreCase) &&
         !v.Name.Contains("Memory", StringComparison.OrdinalIgnoreCase));
     // Ohne Adminrechte meldet die Bibliothek 0 W; das ist "unbekannt", nicht "kein Verbrauch".
-    public double? CpuPower => Max(v => v.IsCpu && v.Kind == ReadingKind.Power && v.Value > 0 &&
+    public double? CpuPower => Max(v => v.IsCpu && v.Kind == ReadingKind.Power && PowerReading.IsPlausible(v.Value) &&
         v.Name.Contains("Package", StringComparison.OrdinalIgnoreCase));
     public double? CpuLoad => Max(v => v.IsCpu && v.Kind == ReadingKind.Load && v.Name == "CPU Total");
     public double? GpuLoad => Max(v => v.IsGpu && v.Kind == ReadingKind.Load && v.Name is "GPU Core" or "D3D 3D");
@@ -44,7 +55,7 @@ public sealed record SensorSnapshot(IReadOnlyList<SensorValue> Values, IReadOnly
     {
         get
         {
-            var readings = Values.Where(v => v.IsGpu && v.Kind == ReadingKind.Power && v.Value > 0 &&
+            var readings = Values.Where(v => v.IsGpu && v.Kind == ReadingKind.Power && PowerReading.IsPlausible(v.Value) &&
                 v.Name.Contains("Package", StringComparison.OrdinalIgnoreCase)).ToList();
             var dedicated = readings.Where(v => v.HardwareType != HardwareType.GpuIntel).ToList();
             if (dedicated.Count > 0) readings = dedicated;

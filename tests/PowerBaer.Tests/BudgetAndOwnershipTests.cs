@@ -1,4 +1,5 @@
 using System.IO;
+using HardwareType = LibreHardwareMonitor.Hardware.HardwareType;
 using PowerBaer.Budget;
 using PowerBaer.Core;
 using PowerBaer.Hardware;
@@ -170,6 +171,35 @@ public class BudgetAndOwnershipTests
     {
         Assert.Null(BudgetAdvisor.Measure(Pc, cpuPower: null, cpuLoad: 40, gpuPower: 20, gpuLoad: 5).MeasuredTotal);
         Assert.Equal(125, BudgetAdvisor.Measure(Pc, cpuPower: 60, cpuLoad: 40, gpuPower: 20, gpuLoad: 5).MeasuredTotal);
+    }
+
+    [Fact]
+    public void Unmoeglicher_GPU_Verbrauch_faellt_auf_nvidia_smi_oder_Schaetzung_zurueck()
+    {
+        // Limit 250 W: 400 W liegen über dem Anderthalbfachen und sind ein Messfehler.
+        var fallback = BudgetAdvisor.Measure(Pc, 51, 10, gpuPower: 400, gpuLoad: 5, gpuFallback: 30);
+        Assert.Equal(30, fallback.Gpu);
+        Assert.False(fallback.GpuEstimated);
+
+        var estimated = BudgetAdvisor.Measure(Pc, 51, 10, gpuPower: 400, gpuLoad: 0);
+        Assert.Equal(15, estimated.Gpu);
+        Assert.Null(estimated.MeasuredTotal);
+    }
+
+    [Fact]
+    public void Fantasiewert_vom_Sensor_gilt_als_nicht_gemessen()
+    {
+        SensorValue Power(HardwareType type, string name, double watts) =>
+            new(name, "Test", name, ReadingKind.Power, watts, type);
+        var snapshot = new SensorSnapshot(new[]
+        {
+            Power(HardwareType.GpuNvidia, "GPU Package", 20981),
+            Power(HardwareType.Cpu, "CPU Package", 51)
+        }, Array.Empty<FanChannel>());
+
+        Assert.Null(snapshot.GpuPower);
+        Assert.Equal(51, snapshot.CpuPower);
+        Assert.Null(GpuService.ParseNvidiaCsv("0, RTX 3060, 40, 2, 20981.00, 170.00, 100.00, 212.00, 170.00")[0].PowerDraw);
     }
 
     [Theory]

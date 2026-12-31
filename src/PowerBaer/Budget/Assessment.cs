@@ -19,14 +19,26 @@ public static class BudgetAdvisor
 {
     private static double CpuIdle(CpuClass cpu) => Math.Max(5, cpu.MaxWatts * 0.1);
 
-    public static LiveDraw Measure(BudgetHardware hardware, double? cpuPower, double? cpuLoad, double? gpuPower, double? gpuLoad)
+    public static LiveDraw Measure(BudgetHardware hardware, double? cpuPower, double? cpuLoad, double? gpuPower, double? gpuLoad,
+        double? gpuFallback = null)
     {
         var idle = CpuIdle(hardware.Cpu);
         var cpu = cpuPower ?? idle + Math.Clamp(cpuLoad ?? 5, 0, 100) / 100 * Math.Max(0, hardware.Cpu.MaxWatts * 0.75 - idle);
         var full = hardware.GpuFull;
-        var gpu = gpuPower ?? (full <= 0 ? 0 : 15 + Math.Clamp(gpuLoad ?? 0, 0, 100) / 100 * Math.Max(0, full * 0.9 - 15));
-        return new LiveDraw(cpu, gpu, hardware.RestWatts, cpuPower is null, gpuPower is null && full > 0);
+        var ceiling = GpuCeiling(hardware);
+        var measured = gpuPower <= ceiling ? gpuPower : gpuFallback <= ceiling ? gpuFallback : null;
+        var gpu = measured ?? (full <= 0 ? 0 : 15 + Math.Clamp(gpuLoad ?? 0, 0, 100) / 100 * Math.Max(0, full * 0.9 - 15));
+        return new LiveDraw(cpu, gpu, hardware.RestWatts, cpuPower is null, measured is null && full > 0);
     }
+
+    /// <summary>
+    /// Mehr als das anderthalbfache Maximal-Limit ist ein Messfehler. Geht nur, wenn jede Karte ein
+    /// Limit meldet; die Wattzahl anderer Grafikkarten ist geschätzt und taugt nicht als Grenze.
+    /// </summary>
+    private static double GpuCeiling(BudgetHardware hardware) =>
+        hardware.FixedGpuWatts == 0 && hardware.Gpus.Count > 0 && hardware.Gpus.All(g => g.MaxLimit is > 0)
+            ? hardware.Gpus.Sum(g => g.MaxLimit!.Value) * 1.5
+            : double.MaxValue;
 
     /// <summary>Geschätzter Bedarf: ab "Recommended" läuft es flüssig, unter "Minimum" wird stark gedrosselt.</summary>
     public static (int Recommended, int Minimum) Demand(BudgetHardware hardware, Activity activity)

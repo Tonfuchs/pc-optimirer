@@ -191,7 +191,7 @@ public sealed class MainViewModel : Observable, IDisposable
         var hardware = PowerModel.Describe(System.Cpu, System.IsLaptop, _adapters, _nvidia);
         var nvidiaDraw = _nvidia.Any(g => g.PowerDraw is not null) ? _nvidia.Sum(g => g.PowerDraw ?? 0) : (double?)null;
         var live = BudgetAdvisor.Measure(hardware, _snapshot.CpuPower, _snapshot.CpuLoad,
-            _snapshot.GpuPower ?? nvidiaDraw, _gpuLoadAverage);
+            _snapshot.GpuPower, _gpuLoadAverage, nvidiaDraw);
         var activity = ActivityDetector.Detect(_processes, _gpuLoadAverage, _cpuLoadAverage);
         Budget.Update(hardware, live, activity,
             IsExternal(ControlArea.CpuLeistung), IsExternal(ControlArea.GpuLimit));

@@ -77,12 +77,14 @@ public sealed class GpuService
         {
             var f = line.Split(',', StringSplitOptions.TrimEntries);
             if (f.Length < 9 || !int.TryParse(f[0], out var index)) continue;
-            list.Add(new NvidiaGpu(index, f[1], Number(f[2]), Number(f[3]), Number(f[4]), Number(f[5]), Number(f[6]), Number(f[7]), Number(f[8])));
+            list.Add(new NvidiaGpu(index, f[1], Number(f[2]), Number(f[3]), Draw(f[4]), Number(f[5]), Number(f[6]), Number(f[7]), Number(f[8])));
         }
         return list;
 
         static double? Number(string s) =>
             double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : null;
+
+        static double? Draw(string s) => Number(s) is { } v && PowerReading.IsPlausible(v) ? v : null;
     }
 
     /// <summary>Liefert null bei Erfolg, sonst die Meldung des Treibers.</summary>
